@@ -17,3 +17,5 @@ https://github.com/code-with-antonio/polaris
 2. install shadcn and its components
 3. install next-themes
    1. setup provider and add to root layout
+4. Setup clerk
+   1. change appearance of clerk
