@@ -19,3 +19,13 @@ https://github.com/code-with-antonio/polaris
    1. setup provider and add to root layout
 4. Setup clerk
    1. change appearance of clerk
+5. Setup convex (database, sync)
+   1. install package
+   2. setup dev deployment
+   3. create provider and test
+   4. create schema for type safety
+   5. Setup data access protection 
+      1. jwt token on clerk
+   6. Combined clerk and convex providers
+   7. Add protection to data access by checking identity first
+   8. Add public route in clerk proxy
