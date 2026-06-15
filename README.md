@@ -1,4 +1,5 @@
 ## Stop
+1hr48
 
 
 ## Packages
@@ -28,4 +29,9 @@ https://github.com/code-with-antonio/polaris
       1. jwt token on clerk
    6. Combined clerk and convex providers
    7. Add protection to data access by checking identity first
-   8. Add public route in clerk proxy
+6. Adding AI SDK
+   1. test out a local call using route.ts
+      1. app->ap->xxxx
+7. install inngest
+   1. install local dev server
+      1. npx --ignore-script=false inngest-cli@1.15.3 dev
