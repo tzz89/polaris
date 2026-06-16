@@ -35,3 +35,4 @@ https://github.com/code-with-antonio/polaris
 7. install inngest
    1. install local dev server
       1. npx --ignore-script=false inngest-cli@1.15.3 dev
+8. Fire crawl
