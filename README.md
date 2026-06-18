@@ -36,3 +36,6 @@ https://github.com/code-with-antonio/polaris
    1. install local dev server
       1. npx --ignore-script=false inngest-cli@1.15.3 dev
 8. Fire crawl
+9. Add Sentry
+   1.  Add inngest sentry middleware
+   2.  Add logger 

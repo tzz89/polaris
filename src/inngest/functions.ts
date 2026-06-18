@@ -2,6 +2,7 @@ import { generateText } from "ai";
 import { inngest } from "./client";
 import { google } from "@ai-sdk/google";
 import { firecrawl } from "@/lib/firecrawl";
+import { StepOpCode } from "inngest/types";
 
 const URL_REGEX = /https?:\/\/[^\s]+/g;
 
@@ -35,6 +36,18 @@ export const demoGenerate = inngest.createFunction(
         model: google("gemini-2.5-flash"),
         prompt: finalPrompt,
       });
+    });
+  },
+);
+
+export const demoError = inngest.createFunction(
+  {
+    id: "demo-error",
+  },
+  { event: "demo/error" },
+  async ({ step }) => {
+    await step.run("fail", () => {
+      throw new Error("This is an error inside an inngest function");
     });
   },
 );
