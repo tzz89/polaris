@@ -1,5 +1,5 @@
 ## Stop
-1hr48
+4hr 11min
 
 
 ## Packages
@@ -39,3 +39,9 @@ https://github.com/code-with-antonio/polaris
 9. Add Sentry
    1.  Add inngest sentry middleware
    2.  Add logger 
+
+10. Project landing page
+    1.  install react-icons
+    2.  unqiue name generator
+    3.  date-fns
+    4.  add convex optimistic updating
