@@ -1,7 +1,6 @@
 import { mutation, query } from "./_generated/server";
 import { v } from "convex/values";
 import { verifyAuth } from "./auth";
-import { ArrowRightSquare } from "lucide-react";
 
 export const create = mutation({
   args: {
@@ -43,5 +42,55 @@ export const get = query({
       .withIndex("ownerId", (q) => q.eq("ownerId", identity.subject))
       .order("desc")
       .collect();
+  },
+});
+
+export const getById = query({
+  args: {
+    id: v.id("projects"),
+  },
+  handler: async (ctx, args) => {
+    const identity = await verifyAuth(ctx);
+
+    const project = await ctx.db.get("projects", args.id);
+    if (!project) {
+      throw new Error("Project not found");
+    }
+
+    if (project.ownerId !== identity.subject) {
+      throw new Error("Not authorized to access this project");
+    }
+    return project;
+  },
+});
+
+// rename
+export const rename = mutation({
+  args: {
+    id: v.id("projects"),
+    name: v.string(),
+  },
+  handler: async (ctx, args) => {
+    // first check identity
+    const identity = await verifyAuth(ctx);
+
+    // get project by id
+    const project = await ctx.db.get("projects", args.id);
+
+    // check if project exists
+    if (!project) {
+      throw new Error("Project do not exist");
+    }
+
+    // check if user is owner
+    if (project.ownerId !== identity.subject) {
+      throw new Error("Not authorized to rename this project");
+    }
+
+    // mutate project name
+    await ctx.db.patch("projects", args.id, {
+      name: args.name,
+      updatedAt: Date.now(),
+    });
   },
 });

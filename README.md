@@ -1,5 +1,5 @@
 ## Stop
-4hr 11min
+5hr 05min
 
 
 ## Packages
@@ -45,3 +45,7 @@ https://github.com/code-with-antonio/polaris
     2.  unqiue name generator
     3.  date-fns
     4.  add convex optimistic updating
+11. Add project navigation (dynamic url)
+12. Implement nav bar (breadcrumbs)
+13. Implement project renaming
+14. Install allotment

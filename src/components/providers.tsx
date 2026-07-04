@@ -18,6 +18,7 @@ import React from "react";
 import ThemeProvider from "./theme-provider";
 import UnauthenticatedView from "@/features/auth/components/unauthenticated-view";
 import AuthLoadingView from "@/features/auth/components/auth-loading-view";
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 const convex = new ConvexReactClient(process.env.NEXT_PUBLIC_CONVEX_URL!);
 
@@ -32,8 +33,8 @@ export const Providers = ({ children }: { children: React.ReactNode }) => {
           disableTransitionOnChange
         >
           <Authenticated>
-            <UserButton />
-            {children}
+            {/* <UserButton /> */}
+            <TooltipProvider>{children}</TooltipProvider>
           </Authenticated>
           <Unauthenticated>
             <UnauthenticatedView />
