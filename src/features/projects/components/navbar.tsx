@@ -34,10 +34,10 @@ const font = Poppins({
 
 export const NavBar = ({ projectId }: { projectId: Id<"projects"> }) => {
   const project = useProject(projectId);
-  const renameProject = useRenameProject(projectId);
+  const renameProject = useRenameProject();
 
   const [isRenaming, setIsRenaming] = useState(false);
-  const [name, setName] = useState("");
+  const [name, setName] = useState(project?.name || "");
 
   const handleStartRename = () => {
     if (!project) return;

@@ -1,5 +1,6 @@
 ## Stop
-5hr 05min
+6.02 -july 05
+6.45 -july 06
 
 
 ## Packages
@@ -49,3 +50,7 @@ https://github.com/code-with-antonio/polaris
 12. Implement nav bar (breadcrumbs)
 13. Implement project renaming
 14. Install allotment
+15. Create allotment panels on project view
+16. install @react-symbols/icons@latest
+
+
