@@ -1,7 +1,10 @@
 ## Stop
 6.02 -july 05
 6.45 -july 06
-
+7.19 - July 07
+7.38 - july 8
+7.49 - july 9 (pokenmon cards)
+8.22 - July 10
 
 ## Packages
 1. shadcn@3.6.2
@@ -52,5 +55,7 @@ https://github.com/code-with-antonio/polaris
 14. Install allotment
 15. Create allotment panels on project view
 16. install @react-symbols/icons@latest
+17. code Eidtor state
+    1.  Zustand
 
 

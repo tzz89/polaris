@@ -15,6 +15,7 @@ import { LoadingRow } from "./loading-row";
 import { getItemPadding } from "./constants";
 import { CreateInput } from "./create-input";
 import { RenameInput } from "./rename-input";
+import { useEditor } from "@/features/editor/hooks/use-editor";
 
 export const Tree = ({
   item,
@@ -34,6 +35,8 @@ export const Tree = ({
   const createFolder = useCreateFolder();
   const renameFile = useRenameFile();
   const deleteFile = useDeleteFile();
+
+  const { openFile, closeTab, activeTabId } = useEditor(projectId);
 
   const folderContents = useFolderContent({
     parentId: item._id,
@@ -79,6 +82,7 @@ export const Tree = ({
 
   if (item.type === "file") {
     const fileName = item.name;
+    const isActive = activeTabId === item._id;
 
     if (isRenaming) {
       return (
@@ -97,12 +101,17 @@ export const Tree = ({
       <TreeItemWrapper
         item={item}
         level={level}
-        isActive={false}
-        onClick={() => {}}
-        onDoubleClick={() => {}}
+        isActive={isActive}
+        onClick={() => {
+          openFile(item._id, { pinned: false });
+        }} // preview
+        onDoubleClick={() => {
+          openFile(item._id, { pinned: true });
+        }} // pin
         onRename={() => setIsRenaming(true)}
         onDelete={() => {
           //close tab
+          closeTab(item._id);
           deleteFile({ id: item._id });
         }}
       >

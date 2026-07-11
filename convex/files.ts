@@ -1,7 +1,7 @@
 import { query, mutation } from "./_generated/server";
 import { v } from "convex/values";
 import { verifyAuth } from "./auth";
-import { Id } from "./_generated/dataModel";
+import { Doc, Id } from "./_generated/dataModel";
 
 export const getFiles = query({
   args: { projectId: v.id("projects") },
@@ -52,6 +52,47 @@ export const getFile = query({
     }
 
     return file;
+  },
+});
+
+// Get file path
+export const getFilePath = query({
+  args: { id: v.id("files") },
+  handler: async (ctx, args) => {
+    const identity = await verifyAuth(ctx);
+
+    // get file and check else throw
+    const file = await ctx.db.get("files", args.id);
+
+    if (!file) {
+      throw new Error("File do not exists");
+    }
+
+    const project = await ctx.db.get("projects", file.projectId);
+
+    // check if project exists
+    if (!project) {
+      throw new Error("Project not found");
+    }
+
+    // check ownership
+    if (project.ownerId !== identity.subject) {
+      throw new Error("unauthorized to access this project");
+    }
+
+    //intialize path
+    const path: { _id: Id<"files">; name: string }[] = [];
+    let currentId: Id<"files"> | undefined = args.id;
+
+    while (currentId) {
+      const file = (await ctx.db.get("files", currentId)) as
+        | Doc<"files">
+        | undefined;
+      if (!file) break;
+      path.unshift({ _id: file._id, name: file.name });
+      currentId = file.parentId;
+    }
+    return path;
   },
 });
 
