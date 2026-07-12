@@ -5,6 +5,7 @@
 7.38 - july 8
 7.49 - july 9 (pokenmon cards)
 8.22 - July 10
+9.39 - July 12
 
 ## Packages
 1. shadcn@3.6.2
