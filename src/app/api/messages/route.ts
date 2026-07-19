@@ -46,6 +46,32 @@ export async function POST(request: Request) {
   const projectId = conversation.projectId;
 
   // Check for processing
+  const processingMesssages = await convex.query(
+    api.system.getProcessingMessages,
+    {
+      internalKey: internalKey,
+      projectId: projectId,
+    },
+  );
+
+  if (processingMesssages.length > 0) {
+    await Promise.all(
+      processingMesssages.map(async (msg) => {
+        await inngest.send({
+          name: "message/cancel",
+          data: {
+            messageId: msg._id,
+          },
+        });
+
+        await convex.mutation(api.system.updateMessageStatus, {
+          internalKey: internalKey,
+          messageId: msg._id,
+          status: "cancelled",
+        });
+      }),
+    );
+  }
 
   // Create use message
   await convex.mutation(api.system.createMessage, {
@@ -62,7 +88,7 @@ export async function POST(request: Request) {
     conversationId: conversationId as Id<"conversations">,
     projectId,
     role: "assistant",
-    content: message,
+    content: "",
     status: "processing",
   });
 
@@ -70,6 +96,9 @@ export async function POST(request: Request) {
     name: "message/sent",
     data: {
       messageId: assistantMessageId,
+      conversationId,
+      projectId,
+      message,
     },
   });
 
